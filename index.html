@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+		<title>Merry Christmas, Yanna</title>
+		<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+
+		<div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+		<div class="leaf-layer" id="leafLayer" aria-hidden="true"></div>
+
+		<div class="snow-bank" aria-hidden="true">
+			<svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+				<path d="M0,62 C180,34 360,82 560,54 C760,26 980,76 1180,46 C1300,28 1380,44 1440,56 L1440,120 L0,120 Z" fill="#EAE4DA" stroke="#E6ECEF" stroke-width="2"/>
+				<path d="M0,84 C200,56 420,98 680,72 C920,48 1180,96 1440,68 L1440,120 L0,120 Z" fill="#FFFFFF" stroke="#E6ECEF" stroke-width="2"/>
+			</svg>
+		</div>
+
+		<main>
+			<h1>Merry Christmas, Yanna <span class="title-tree" aria-hidden="true">🎄</span></h1>
+			<p class="subtitle">25-1-14-14-1</p>
+
+			<div class="tree-wrap">
+				<div class="tree-shake-container" id="treeShake">
+					<svg class="tree-svg" id="treeSvg" viewBox="0 0 240 242" xmlns="http://www.w3.org/2000/svg">
+						<line x1="26" y1="226" x2="214" y2="226" stroke="#E2D8C8" stroke-width="2" stroke-linecap="round"/>
+
+						<g class="tree-click-area" id="treeArea" role="button" tabindex="0" aria-label="Shake the Christmas tree">
+							<ellipse class="tree-focus-ring" cx="120" cy="118" rx="84" ry="104" fill="none" stroke="#1D4D3F" stroke-width="2" stroke-dasharray="5 5"/>
+							<rect x="108" y="182" width="24" height="44" rx="2" fill="#7A5236"/>
+
+							<polygon points="120,26 168,94 72,94" fill="#235E4D"/>
+							<polygon points="120,64 182,142 58,142" fill="#1D4D3F"/>
+							<polygon points="120,104 196,188 44,188" fill="#184236"/>
+
+							<polygon points="120,8 124.2,18.2 135,19.1 126.8,26.2 129.3,36.8 120,31.2 110.7,36.8 113.2,26.2 105,19.1 115.8,18.2" fill="#B88A2D"/>
+
+							<circle class="tree-light" cx="106" cy="74" r="4.5" fill="#B88A2D" style="--d:0s"/>
+							<circle class="tree-light" cx="136" cy="82" r="4" fill="#FAF6F0" style="--d:0.5s"/>
+							<circle class="tree-light" cx="94" cy="122" r="4.5" fill="#B88A2D" style="--d:1.0s"/>
+							<circle class="tree-light" cx="128" cy="118" r="4.5" fill="#A42636" style="--d:0.3s"/>
+							<circle class="tree-light" cx="150" cy="130" r="4" fill="#FAF6F0" style="--d:0.8s"/>
+							<circle class="tree-light" cx="80" cy="168" r="4.5" fill="#FAF6F0" style="--d:1.2s"/>
+							<circle class="tree-light" cx="114" cy="162" r="4.5" fill="#B88A2D" style="--d:0.6s"/>
+							<circle class="tree-light" cx="146" cy="170" r="5" fill="#A42636" style="--d:1.4s"/>
+							<circle class="tree-light" cx="168" cy="162" r="3.8" fill="#FAF6F0" style="--d:0.2s"/>
+						</g>
+
+						<g class="tree-gift" role="button" tabindex="0" aria-label="Gift 1">
+							<rect class="gift-body" x="46" y="194" width="38" height="32" rx="3" fill="#A42636"/>
+							<rect x="61" y="194" width="8" height="32" fill="#FAF6F0"/>
+							<rect x="46" y="206" width="38" height="7" fill="#FAF6F0"/>
+							<rect x="44" y="188" width="42" height="8" rx="2" fill="#861D2B"/>
+						</g>
+
+						<g class="tree-gift" role="button" tabindex="0" aria-label="Gift 2">
+							<rect class="gift-body" x="102" y="200" width="34" height="26" rx="3" fill="#B88A2D"/>
+							<rect x="115" y="200" width="8" height="26" fill="#FAF6F0"/>
+							<rect x="100" y="194" width="38" height="8" rx="2" fill="#9A7222"/>
+						</g>
+
+						<g class="tree-gift" role="button" tabindex="0" aria-label="Gift 3">
+							<rect class="gift-body" x="154" y="190" width="40" height="36" rx="3" fill="#1D4D3F"/>
+							<rect x="170" y="190" width="8" height="36" fill="#B88A2D"/>
+							<rect x="154" y="204" width="40" height="7" fill="#B88A2D"/>
+							<rect x="152" y="184" width="44" height="8" rx="2" fill="#153B30"/>
+						</g>
+					</svg>
+				</div>
+			</div>
+
+			<div class="gift-emoji" id="giftEmoji" aria-hidden="true">🎁</div>
+			<button type="button" class="primary-btn" id="openBtn">Open your gift</button>
+		</main>
+
+		<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Christmas letter">
+			<div class="envelope" id="envelope">
+				<div class="env-back"></div>
+
+				<div class="card-slot" id="cardSlot">
+					<div class="card" id="card">
+						<div class="card-sticky-top">
+							<div class="card-header-bar">
+								<button type="button" class="card-close-x" id="cardCloseX" aria-label="Close letter">&times;</button>
+							</div>
+							<div class="card-emojis" aria-hidden="true">🎄 🎁 🎄</div>
+							<h2 class="card-title">Merry Christmas</h2>
+						</div>
+						<div id="cardBody">
+							<p>Hi Yanna,</p>
+							<p>merry christmas! sana masaya ang pasko mo.</p>
+							<p>hindi ko alam kung ano ang mangyayari next year, pero gusto kong malaman mo na never mawawala feelings ko sayo (medyo walang connect pero AAAAAAAAAAACK).</p>
+							<p>hindi naman sa creepy or weird ha pero i hope magkita pa tayo next yearrr.</p>
+							<p>sana ma-enjoy mo vacation mo, maraming blessings ang dumating sayo and makuha mo mga dreams mo.</p>
+							<p>parang di ko feel ung christmas huhu or tumatanda lang ako?? or wala lang mango graham?? anyways</p>
+							<p>merry christmas ulit!</p>
+							<p class="sign">From,<br>Raymond</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="pocket"></div>
+
+				<div class="env-flap-wrap" id="envFlap">
+					<div class="env-flap"></div>
+				</div>
+
+				<div class="wax-seal" id="waxSeal" aria-hidden="true"></div>
+			</div>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>

@@ -1,0 +1,507 @@
+:root {
+	--paper: #faf6f0;
+	--surface: #ffffff;
+	--ink: #2b2420;
+	--muted: #6e655d;
+	--border: #e2d8c8;
+	--pine: #1d4d3f;
+	--cranberry: #a42636;
+	--cranberry-dark: #861d2b;
+	--cranberry-flap: #b32e3f;
+	--gold: #b88a2d;
+	--gold-dark: #8f681c;
+	--shadow-card: 0 14px 36px rgba(22, 20, 18, 0.22);
+}
+
+* {
+	box-sizing: border-box;
+	-webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+.overlay,
+.card {
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.overlay::-webkit-scrollbar,
+.card::-webkit-scrollbar {
+	display: none;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	min-height: 100dvh;
+	background-color: var(--paper);
+	color: var(--ink);
+	font:
+		500 16px / 1.6 "Nunito",
+		sans-serif;
+	text-align: center;
+	overflow-x: hidden;
+	touch-action: manipulation;
+}
+
+.snow-layer,
+.leaf-layer {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+	z-index: 0;
+}
+.leaf-layer {
+	z-index: 3;
+}
+.flake {
+	position: fixed;
+	top: -18px;
+	border-radius: 50%;
+	background-color: #dce4ea;
+	opacity: 0.78;
+	pointer-events: none;
+	animation: snowFall linear infinite;
+}
+.flake.alt {
+	background-color: #ffffff;
+	border: 1px solid #d5dee6;
+	opacity: 0.92;
+}
+@keyframes snowFall {
+	0% {
+		transform: translate3d(0, 0, 0);
+	}
+	50% {
+		transform: translate3d(var(--sway, 16px), 55vh, 0);
+	}
+	100% {
+		transform: translate3d(calc(var(--sway, 16px) * -0.4), 112vh, 0);
+	}
+}
+
+.falling-leaf {
+	position: fixed;
+	pointer-events: none;
+	will-change: transform, opacity;
+}
+
+.snow-bank {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: clamp(54px, 9vw, 96px);
+	z-index: 2;
+	pointer-events: none;
+	overflow: hidden;
+}
+.snow-bank svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+main {
+	position: relative;
+	z-index: 1;
+	max-width: 480px;
+	margin: 0 auto;
+	min-height: 100vh;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: max(32px, env(safe-area-inset-top))
+		max(20px, env(safe-area-inset-right))
+		calc(max(86px, env(safe-area-inset-bottom)) + 28px)
+		max(20px, env(safe-area-inset-left));
+}
+
+h1 {
+	font:
+		700 clamp(2.35rem, 10vw, 3.35rem) / 1.1 "Mountains of Christmas",
+		cursive;
+	color: var(--cranberry);
+	margin: 0 0 8px;
+}
+.title-tree {
+	display: inline-block;
+	font-size: 0.85em;
+	vertical-align: -0.04em;
+}
+.subtitle {
+	margin: 0 0 24px;
+	color: var(--muted);
+	font-size: clamp(0.96rem, 3.5vw, 1.05rem);
+}
+
+.tree-wrap {
+	margin: 0 auto 14px;
+	width: clamp(210px, 62vw, 250px);
+	max-width: 100%;
+	position: relative;
+}
+.tree-shake-container {
+	transform-origin: 50% 92%;
+	will-change: transform;
+}
+.tree-svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+.tree-click-area {
+	cursor: pointer;
+	outline: none;
+}
+.tree-click-area:focus-visible .tree-focus-ring {
+	opacity: 1;
+}
+.tree-focus-ring {
+	opacity: 0;
+	transition: opacity 0.15s ease;
+}
+
+.tree-light {
+	animation: gentleBlink 2.2s ease-in-out infinite;
+	animation-delay: var(--d, 0s);
+}
+@keyframes gentleBlink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.35;
+	}
+}
+
+.tree-gift {
+	cursor: pointer;
+	outline: none;
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	will-change: transform;
+}
+.tree-gift:focus-visible .gift-body {
+	stroke: var(--ink);
+	stroke-width: 2.5;
+}
+
+.gift-emoji {
+	font-size: 2.7rem;
+	line-height: 1.1;
+	margin: 12px 0 12px;
+	user-select: none;
+}
+
+.primary-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	min-width: 44px;
+	appearance: none;
+	border: 0;
+	border-radius: 999px;
+	background-color: var(--cranberry);
+	color: #ffffff;
+	font:
+		800 1rem / 1 "Nunito",
+		sans-serif;
+	padding: 15px 32px;
+	cursor: pointer;
+	box-shadow: 0 3px 0 var(--cranberry-dark);
+	transition:
+		background-color 0.15s ease,
+		transform 0.1s ease;
+	touch-action: manipulation;
+}
+.primary-btn:hover {
+	background-color: var(--cranberry-dark);
+}
+.primary-btn:active {
+	transform: translateY(1px);
+}
+
+button:focus-visible {
+	outline: 2px solid var(--pine);
+	outline-offset: 3px;
+}
+
+.overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	padding: max(20px, env(safe-area-inset-top))
+		max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
+		max(16px, env(safe-area-inset-left));
+	background-color: rgba(22, 20, 18, 0.72);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.28s ease;
+}
+.overlay.show {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.envelope {
+	position: relative;
+	width: min(82vw, 290px);
+	height: 176px;
+	border-radius: 12px;
+	perspective: 1000px;
+	transform: translateY(20px);
+	transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.envelope.shifted-down {
+	transform: translateY(min(20vh, 128px));
+}
+
+.env-back {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background-color: var(--cranberry-dark);
+	border-radius: 12px;
+	box-shadow: var(--shadow-card);
+}
+
+.card-slot {
+	position: absolute;
+	left: 6%;
+	right: 6%;
+	bottom: 10px;
+	top: -640px;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 2;
+}
+.card-slot.lifted {
+	z-index: 10;
+	pointer-events: auto;
+}
+
+.card {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	max-height: 74vh;
+	max-height: min(74dvh, 480px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0 15px 16px;
+	background-color: var(--surface);
+	color: var(--ink);
+	text-align: left;
+	border: 3px double var(--cranberry);
+	border-radius: 8px;
+	box-shadow: 0 8px 24px rgba(22, 20, 18, 0.16);
+	transform: translateY(105%);
+	transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: transform;
+}
+.card.slide-out {
+	transform: translateY(-56px);
+	transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card.settled {
+	transform: translateY(-8px);
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card.slide-in {
+	transform: translateY(105%);
+	transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pocket {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	border-radius: 12px;
+	overflow: hidden;
+	pointer-events: none;
+}
+.pocket::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: var(--cranberry);
+	clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+
+.env-flap-wrap {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100px;
+	z-index: 4;
+	transform-origin: top center;
+	transform-style: preserve-3d;
+	transform: rotateX(0deg);
+	transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1);
+	pointer-events: none;
+}
+.env-flap-wrap.flipped {
+	transform: rotateX(180deg);
+}
+.env-flap-wrap.behind {
+	z-index: 0;
+}
+.env-flap {
+	position: absolute;
+	inset: 0;
+	background-color: var(--cranberry-flap);
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+	border-radius: 12px 12px 0 0;
+}
+
+.wax-seal {
+	position: absolute;
+	left: 50%;
+	top: 98px;
+	z-index: 5;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background-color: var(--gold);
+	border: 2.5px solid var(--gold-dark);
+	box-shadow:
+		0 3px 6px rgba(22, 20, 18, 0.25),
+		inset 0 0 0 3px rgba(255, 255, 255, 0.22);
+	transform: translate(-50%, -50%) scale(1);
+	opacity: 1;
+	transition:
+		opacity 0.22s ease,
+		transform 0.22s ease;
+	pointer-events: none;
+}
+.wax-seal.hidden {
+	opacity: 0;
+	transform: translate(-50%, -50%) scale(0.6);
+}
+
+.card-sticky-top {
+	position: sticky;
+	top: 0;
+	z-index: 4;
+	background-color: var(--surface);
+	padding-bottom: 6px;
+	margin-bottom: 4px;
+}
+
+.card-header-bar {
+	display: flex;
+	justify-content: flex-end;
+	padding: 8px 0 0;
+	margin: 0 -10px -12px 0;
+	pointer-events: none;
+}
+.card-close-x {
+	pointer-events: auto;
+	appearance: none;
+	width: 34px;
+	height: 34px;
+	border-radius: 999px;
+	border: 1px solid var(--border);
+	background-color: var(--paper);
+	color: var(--ink);
+	font:
+		700 1.15rem / 1 "Nunito",
+		sans-serif;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	opacity: 0;
+	transition:
+		opacity 0.25s ease,
+		background-color 0.15s ease,
+		color 0.15s ease,
+		border-color 0.15s ease;
+	touch-action: manipulation;
+}
+.card-close-x:hover {
+	background-color: var(--cranberry);
+	border-color: var(--cranberry);
+	color: #ffffff;
+}
+.card-close-x.show {
+	opacity: 1;
+}
+
+.card-emojis {
+	text-align: center;
+	font-size: 1.15rem;
+	letter-spacing: 0.2rem;
+	margin: 0 24px 2px;
+	user-select: none;
+}
+.card-title {
+	font:
+		700 clamp(1.2rem, 5vw, 1.55rem) / 1.08 "Mountains of Christmas",
+		cursive;
+	color: var(--cranberry);
+	text-align: center;
+	white-space: nowrap;
+	margin: 0 0 8px;
+}
+.card p {
+	margin: 0 0 8px;
+	font-size: 0.84rem;
+	line-height: 1.44;
+}
+.card .sign {
+	text-align: right;
+	color: var(--pine);
+	font-weight: 800;
+	margin: 10px 0 2px;
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+	main {
+		padding-top: 18px;
+		padding-bottom: 68px;
+	}
+	.tree-wrap {
+		width: 170px;
+		margin-bottom: 6px;
+	}
+	.gift-emoji {
+		display: none;
+	}
+	.card {
+		max-height: calc(100dvh - 36px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.flake,
+	.tree-light {
+		animation: none;
+	}
+	.flake {
+		display: none;
+	}
+	.overlay,
+	.envelope,
+	.card,
+	.env-flap-wrap,
+	.wax-seal,
+	.card-close-x {
+		transition: none !important;
+	}
+}
