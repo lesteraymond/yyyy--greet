@@ -11,6 +11,14 @@
     {
       "source": "/newyear/:path*",
       "destination": "https://yyyy--greet-newyear.vercel.app/:path*"
+    },
+    {
+      "source": "/ppt",
+      "destination": "https://yyyy--greet-10-reasons.vercel.app/"
+    },
+    {
+      "source": "/ppt/:path*",
+      "destination": "https://yyyy--greet-10-reasons.vercel.app/:path*"
     }
   ]
 }
