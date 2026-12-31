@@ -1,16 +1,15 @@
 {
+  "redirects": [
+    {
+      "source": "/newyear",
+      "destination": "https://yyyy--greet-newyear.vercel.app",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/christmas",
       "destination": "/"
-    },
-    {
-      "source": "/newyear",
-      "destination": "https://yyyy--greet-newyear.vercel.app"
-    },
-    {
-      "source": "/newyear/:path*",
-      "destination": "https://yyyy--greet-newyear.vercel.app/:path*"
     }
   ]
 }
